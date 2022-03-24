@@ -1,5 +1,3 @@
-               AOSP Java Code Style for Contributors  |  Android Open Source Project 
-
 Java Code Style for Android Developers
 ======================================
 
