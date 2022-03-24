@@ -189,7 +189,8 @@ Every class and nontrivial public method that you write _must_ contain a Javadoc
 ```
 /** Returns the correctly rounded positive square root of a double value. \*/  
   
-static double sqrt(double a) {    ...  
+static double sqrt(double a) {
+    ...  
 }
   
 ```
@@ -201,7 +202,8 @@ or
  * Constructs a new String by converting the specified array of  
  * bytes using the platform's default character encoding.  
  */  
-public String(byte[] bytes) {    ...  
+public String(byte[] bytes) {
+    ...  
 }  
 
 ```
