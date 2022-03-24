@@ -418,6 +418,11 @@ Android standard practices for the three predefined annotations in Java are:
 
 Treat acronyms and abbreviations as words in naming variables, methods, and classes to make names more readable:
 
+| Syntax      | Description |
+| ----------- | ----------- |
+| Header      | Title       |
+| Paragraph   | Text        |
+
 Good
 
 Bad
@@ -506,5 +511,3 @@ void testIsDistinguishable_protanopia() {
     assertTrue(colorMatcher.isDistinguishable(Color.X, Color.Y))  
 }  
 ```
-
-\[{"dimensions": {"dimension4": "Android Open Source Project", "dimension1": "Signed out", "dimension6": "en", "dimension3": false, "dimension9": false, "dimension5": "en"}, "gaid": "UA-45455297-1", "metrics": {"ratings\_count": "metric2", "ratings\_value": "metric1"}}\]{"parameters": {"freeTrialEligibleUser": "True", "internalUser": "False", "language": {"machineTranslated": "False", "requested": "en", "served": "en"}, "pageType": "article", "projectName": "Android Open Source Project", "signedIn": "False", "tenant": "androidsource", "recommendations": {"sourcePage": "", "sourceType": 0, "sourceRank": 0, "sourceIdenticalDescriptions": 0, "sourceTitleWords": 0, "sourceDescriptionWords": 0, "experiment": ""}}, "tags": \[\]} (function(d,e,v,s,i,t,E){d\['GoogleDevelopersObject'\]=i; t=e.createElement(v);t.async=1;t.src=s;E=e.getElementsByTagName(v)\[0\]; E.parentNode.insertBefore(t,E);})(window, document, 'script', 'https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/js/app\_loader.js', '\[7,"en",null,"/js/devsite\_app\_module.js","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource","https://androidsource-dot-devsite-v2-prod.appspot.com",null,null,\["/\_pwa/androidsource/manifest.json","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/images/video-placeholder.svg","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/images/favicon.png","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/images/lockup.svg","https://fonts.googleapis.com/css?family=Roboto:300,400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap"\],1,null,\[1,6,8,12,14,17,18,21,25,40,50,63,70,75,76,80,87,91,92,93,97,98,100,101,102,103,104,105,107,108,109,110,111,112,113,115,116,117,118,120,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,138,140,141,144,147,148,149,150,151,152,153,154,155,156,157,158,159,161,163,164,165,168,169,170,173,179,182,186\],"AIzaSyAP-jjEJBzmIyKR4F-3XITp8yM9T1gEEI8","AIzaSyB6xiKGDR5O3Ak2okS4rLkauxGUG7XP0hg","source.android.com","AIzaSyAQk0fBONSGUqCNznf6Krs82Ap1-NV6J4o","AIzaSyCCxcqdrZ\_7QMeLCRY20bh\_SXdAYqy70KY"\]') The new page has loaded.
