@@ -178,7 +178,8 @@ import java.sql.SQLException;
  * Does X and Y and provides an abstraction for Z.  
  */  
   
-public class Foo {    ...  
+public class Foo {
+    ...  
 }  
 ```
 
