@@ -149,21 +149,22 @@ Java style rules
 
 Every file should have a copyright statement at the top, followed by package and import statements (each block separated by a blank line), and finally the class or interface declaration. In the Javadoc comments, describe what the class or interface does.
 
-/\*  
- \* Copyright 2022 The Android Open Source Project  
- \*  
- \* Licensed under the Apache License, Version 2.0 (the "License");  
- \* you may not use this file except in compliance with the License.  
- \* You may obtain a copy of the License at  
- \*  
- \*      http://www.apache.org/licenses/LICENSE-2.0  
- \*  
- \* Unless required by applicable law or agreed to in writing, software  
- \* distributed under the License is distributed on an "AS IS" BASIS,  
- \* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  
- \* See the License for the specific language governing permissions and  
- \* limitations under the License.  
- \*/  
+```
+/*  
+ * Copyright 2022 The Android Open Source Project  
+ *  
+ * Licensed under the Apache License, Version 2.0 (the "License");  
+ * you may not use this file except in compliance with the License.  
+ * You may obtain a copy of the License at  
+ *  
+ *      http://www.apache.org/licenses/LICENSE-2.0  
+ *  
+ * Unless required by applicable law or agreed to in writing, software  
+ * distributed under the License is distributed on an "AS IS" BASIS,  
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.  
+ * See the License for the specific language governing permissions and  
+ * limitations under the License.  
+ */  
   
 package com.android.internal.foo;  
   
@@ -173,30 +174,36 @@ import android.view.Yada;
 import java.sql.ResultSet;  
 import java.sql.SQLException;  
   
-/\*\*  
- \* Does X and Y and provides an abstraction for Z.  
- \*/  
+/**  
+ * Does X and Y and provides an abstraction for Z.  
+ */  
   
 public class Foo {    ...  
 }  
+```
 
 Every class and nontrivial public method that you write _must_ contain a Javadoc comment with at least one sentence describing what the class or method does. This sentence should start with a third person descriptive verb.
 
 **Examples**
-
-/\*\* Returns the correctly rounded positive square root of a double value. \*/  
+```
+/** Returns the correctly rounded positive square root of a double value. \*/  
   
 static double sqrt(double a) {    ...  
-}  
+}
+  
+```
 
 or
 
-/\*\*  
- \* Constructs a new String by converting the specified array of  
- \* bytes using the platform's default character encoding.  
- \*/  
-public String(byte\[\] bytes) {    ...  
+```
+/**  
+ * Constructs a new String by converting the specified array of  
+ * bytes using the platform's default character encoding.  
+ */  
+public String(byte[] bytes) {    ...  
 }  
+
+```
 
 You don't need to write Javadoc for trivial get and set methods such as `setFoo()` if all your Javadoc would say is "sets Foo". If the method does something more complex (such as enforcing a constraint or has an important side effect), then you must document it. If it's not obvious what the property "Foo" means, you should document it.
 
@@ -217,38 +224,61 @@ Keep the scope of local variables to a minimum. This increases the readability a
 Declare local variables at the point where they are first used. Nearly every local variable declaration should contain an initializer. If you don't yet have enough information to initialize a variable sensibly, postpone the declaration until you do.
 
 The exception is try-catch statements. If a variable is initialized with the return value of a method that throws a checked exception, it must be initialized inside a try block. If the value must be used outside of the try block, then it must be declared before the try block, where it can't yet be sensibly initialized:
+```
 
 // Instantiate class cl, which represents some sort of Set  
   
-Set s \= null;  
-try {    s \= (Set) cl.newInstance();  
-} catch(IllegalAccessException e) {    throw new IllegalArgumentException(cl + " not accessible");  
-} catch(InstantiationException e) {    throw new IllegalArgumentException(cl + " not instantiable");  
+Set s = null;  
+try {
+    s = (Set) cl.newInstance();  
+} catch(IllegalAccessException e) {
+    throw new IllegalArgumentException(cl + " not accessible");  
+} catch(InstantiationException e) {
+    throw new IllegalArgumentException(cl + " not instantiable");  
 }  
   
 // Exercise the set  
 s.addAll(Arrays.asList(args));  
 
+```
+
 However, you can even avoid this case by encapsulating the try-catch block in a method:
 
-Set createSet(Class cl) {    // Instantiate class cl, which represents some sort of Set    try {        return (Set) cl.newInstance();    } catch(IllegalAccessException e) {        throw new IllegalArgumentException(cl + " not accessible");    } catch(InstantiationException e) {        throw new IllegalArgumentException(cl + " not instantiable");    }  
+```
+Set createSet(Class cl) {
+    // Instantiate class cl, which represents some sort of Set
+    try {
+        return (Set) cl.newInstance();
+    } catch(IllegalAccessException e) {
+        throw new IllegalArgumentException(cl + " not accessible");
+    } catch(InstantiationException e) {
+        throw new IllegalArgumentException(cl + " not instantiable");
+    }  
 }  
   
 ...  
   
 // Exercise the set  
-Set s \= createSet(cl);  
+Set s = createSet(cl);  
 s.addAll(Arrays.asList(args));  
 
+```
 Declare loop variables in the for statement itself unless there's a compelling reason to do otherwise:
 
-for (int i \= 0; i < n; i++) {    doSomething(i);  
+```
+for (int i = 0; i < n; i++) {
+    doSomething(i);  
 }  
 
+```
 and
 
-for (Iterator i \= c.iterator(); i.hasNext(); ) {    doSomethingElse(i.next());  
+```
+for (Iterator i = c.iterator(); i.hasNext(); ) {
+    doSomethingElse(i.next());  
 }  
+
+```
 
 ### Order import statements
 
@@ -280,13 +310,19 @@ We use four (4) space indents for blocks and never tabs. When in doubt, be consi
 
 We use eight (8) space indents for line wraps, including function calls and assignments.
 
-Recommended
+***Recommended***
 
-Instrument i \=        someLongExpression(that, wouldNotFit, on, one, line);  
+```
+Instrument i =
+        someLongExpression(that, wouldNotFit, on, one, line);  
+```
 
-Not recommended
+~~Not recommended~~
 
-Instrument i \=    someLongExpression(that, wouldNotFit, on, one, line);  
+```
+Instrument i =
+    someLongExpression(that, wouldNotFit, on, one, line);  
+```
 
 ### Follow field naming conventions
 
@@ -297,28 +333,57 @@ Instrument i \=    someLongExpression(that, wouldNotFit, on, one, line);
 
 For example:
 
-public class MyClass {    public static final int SOME\_CONSTANT \= 42;    public int publicField;    private static MyClass sSingleton;    int mPackagePrivate;    private int mPrivate;    protected int mProtected;  
+```
+public class MyClass {
+    public static final int SOME_CONSTANT = 42;
+    public int publicField;
+    private static MyClass sSingleton;
+    int mPackagePrivate;
+    private int mPrivate;
+    protected int mProtected;  
 }  
+```
 
 ### Use standard brace style
 
 Put braces on the same line as the code before them, not on their own line:
 
-class MyClass {    int func() {        if (something) {            // ...        } else if (somethingElse) {            // ...        } else {            // ...        }    }  
+```
+
+class MyClass {
+    int func() {
+        if (something) {
+            // ...
+        } else if (somethingElse) {
+            // ...
+        } else {
+            // ...
+        }
+    }  
 }  
+
+```
 
 We require braces around the statements for a conditional. Exception: If the entire conditional (the condition and the body) fit on one line, you may (but are not obligated to) put it all on one line. For example, this is acceptable:
 
-if (condition) {    body();  
+```
+if (condition) {
+    body();  
 }  
+```
 
 and this is acceptable:
 
+```
 if (condition) body();
+```
 
 but this is not acceptable:
 
-if (condition)    body();  // bad!  
+```
+if (condition)
+    body();  // bad!  
+```
 
 ### Limit line length
 
@@ -339,9 +404,12 @@ Android standard practices for the three predefined annotations in Java are:
     
     When a `@SuppressWarnings` annotation is necessary, it must be prefixed with a `TODO` comment that explains the "impossible to eliminate" condition. This normally identifies an offending class that has an awkward interface. For example:
     
+```
     // TODO: The third-party class com.third.useful.Utility.rotate() needs generics  
     @SuppressWarnings("generic-cast")  
-    List<String\> blix \= Utility.rotate(blax);  
+    List<String> blix = Utility.rotate(blax);  
+
+```
     
     When a `@SuppressWarnings` annotation is required, refactor the code to isolate the software elements where the annotation applies.
     
@@ -380,11 +448,15 @@ As both the JDK and the Android code bases are inconsistent around acronyms, it'
 
 Use `TODO` comments for code that is temporary, a short-term solution, or good enough but not perfect. These comments should include the string `TODO` in all caps, followed by a colon:
 
+```
 // TODO: Remove this code after the UrlTable2 has been checked in.  
+```
 
 and
 
+```
 // TODO: Change this to use a flag instead of a constant.  
+```
 
 If your `TODO` is of the form "At a future date do something" make sure that you either include a specific date ("Fix by November 2005") or a specific event ("Remove this code after all production mixers understand protocol V7.").
 
@@ -425,9 +497,14 @@ Javatests style rules
 
 Follow test method naming conventions and use an underscore to separate what's being tested from the specific case being tested. This style makes it easier to see which cases are being tested. For example:
 
-testMethod\_specificCase1 testMethod\_specificCase2  
+```
+testMethod_specificCase1 testMethod_specificCase2  
   
-void testIsDistinguishable\_protanopia() {    ColorMatcher colorMatcher \= new ColorMatcher(PROTANOPIA)    assertFalse(colorMatcher.isDistinguishable(Color.RED, Color.BLACK))    assertTrue(colorMatcher.isDistinguishable(Color.X, Color.Y))  
+void testIsDistinguishable_protanopia() {
+    ColorMatcher colorMatcher = new ColorMatcher(PROTANOPIA)
+    assertFalse(colorMatcher.isDistinguishable(Color.RED, Color.BLACK))
+    assertTrue(colorMatcher.isDistinguishable(Color.X, Color.Y))  
 }  
+```
 
 \[{"dimensions": {"dimension4": "Android Open Source Project", "dimension1": "Signed out", "dimension6": "en", "dimension3": false, "dimension9": false, "dimension5": "en"}, "gaid": "UA-45455297-1", "metrics": {"ratings\_count": "metric2", "ratings\_value": "metric1"}}\]{"parameters": {"freeTrialEligibleUser": "True", "internalUser": "False", "language": {"machineTranslated": "False", "requested": "en", "served": "en"}, "pageType": "article", "projectName": "Android Open Source Project", "signedIn": "False", "tenant": "androidsource", "recommendations": {"sourcePage": "", "sourceType": 0, "sourceRank": 0, "sourceIdenticalDescriptions": 0, "sourceTitleWords": 0, "sourceDescriptionWords": 0, "experiment": ""}}, "tags": \[\]} (function(d,e,v,s,i,t,E){d\['GoogleDevelopersObject'\]=i; t=e.createElement(v);t.async=1;t.src=s;E=e.getElementsByTagName(v)\[0\]; E.parentNode.insertBefore(t,E);})(window, document, 'script', 'https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/js/app\_loader.js', '\[7,"en",null,"/js/devsite\_app\_module.js","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource","https://androidsource-dot-devsite-v2-prod.appspot.com",null,null,\["/\_pwa/androidsource/manifest.json","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/images/video-placeholder.svg","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/images/favicon.png","https://www.gstatic.com/devrel-devsite/prod/ved68c5b45247708d39b942409c0b0cad28e05b5ea44da81f3513279ef6e829a1/androidsource/images/lockup.svg","https://fonts.googleapis.com/css?family=Roboto:300,400,400italic,500,500italic,700,700italic|Roboto+Mono:400,500,700&display=swap"\],1,null,\[1,6,8,12,14,17,18,21,25,40,50,63,70,75,76,80,87,91,92,93,97,98,100,101,102,103,104,105,107,108,109,110,111,112,113,115,116,117,118,120,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,138,140,141,144,147,148,149,150,151,152,153,154,155,156,157,158,159,161,163,164,165,168,169,170,173,179,182,186\],"AIzaSyAP-jjEJBzmIyKR4F-3XITp8yM9T1gEEI8","AIzaSyB6xiKGDR5O3Ak2okS4rLkauxGUG7XP0hg","source.android.com","AIzaSyAQk0fBONSGUqCNznf6Krs82Ap1-NV6J4o","AIzaSyCCxcqdrZ\_7QMeLCRY20bh\_SXdAYqy70KY"\]') The new page has loaded.
