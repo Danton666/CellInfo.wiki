@@ -63,9 +63,7 @@ Acceptable alternatives (in order of preference) are:
     }
   }
 ```
-    
-    ***Note:*** The original exception is passed to the constructor for `RuntimeException`. If your code must compile under Java 1.3, you must omit the exception that is the cause.
-    
+
 *   As a last resort, if you're confident that ignoring the exception is appropriate then you may ignore it, but you must also comment why with a good reason.
 ```
     /** If value is not a valid number, original port number is used. */  
