@@ -13,7 +13,11 @@ Android follows standard Java coding conventions with the additional rules descr
 It can be tempting to write code that ignores an exception, such as:
 ```
 
-  void setServerPort(String value) {      try {          serverPort \= Integer.parseInt(value);      } catch (NumberFormatException e) { }  }
+  void setServerPort(String value) {
+      try {
+          serverPort = Integer.parseInt(value);
+      } catch (NumberFormatException e) { }
+  }
 ```
 
 Don't do this. While you may think your code will never encounter this error condition or that it isn't important to handle it, ignoring this type of exception creates mines in your code for someone else to trigger some day. You must handle every exception in your code in a principled way; the specific handling varies depending on the case.
@@ -24,29 +28,74 @@ Acceptable alternatives (in order of preference) are:
 
 *   Throw the exception up to the caller of your method.  
 ```
-    void setServerPort(String value) throws NumberFormatException {      
-        serverPort = Integer.parseInt(value);  
-    }
+
+  void setServerPort(String value) throws NumberFormatException {      
+      serverPort = Integer.parseInt(value);  
+  }
 ```
-*   Throw a new exception that's appropriate to your level of abstraction.  void setServerPort(String value) throws ConfigurationException {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        throw new ConfigurationException("Port " + value + " is not valid.");    }  }
-*   Handle the error gracefully and substitute an appropriate value in the `catch {}` block.  /\*\* Set port. If value is not a valid number, 80 is substituted. \*/  void setServerPort(String value) {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        serverPort \= 80;  // default port for server    }  }
-*   Catch the exception and throw a new instance of `RuntimeException`. This is dangerous, so do it only if you are positive that if this error occurs, the appropriate thing to do is crash.  /\*\* Set port. If value is not a valid number, die. \*/  void setServerPort(String value) {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        throw new RuntimeException("port " + value " is invalid, ", e);    }  }
+*   Throw a new exception that's appropriate to your level of abstraction.
+```
+
+  void setServerPort(String value) throws ConfigurationException {
+    try {
+        serverPort = Integer.parseInt(value);
+    } catch (NumberFormatException e) {
+        throw new ConfigurationException("Port " + value + " is not valid.");
+    }
+  }
+```
+*   Handle the error gracefully and substitute an appropriate value in the `catch {}` block.
+```
+  /** Set port. If value is not a valid number, 80 is substituted. */
+  void setServerPort(String value) {
+    try {
+        serverPort = Integer.parseInt(value);
+    } catch (NumberFormatException e) {
+        serverPort = 80;  // default port for server    }
+  }
+```
+*   Catch the exception and throw a new instance of `RuntimeException`. This is dangerous, so do it only if you are positive that if this error occurs, the appropriate thing to do is crash.
+```
+  /** Set port. If value is not a valid number, die. */
+  void setServerPort(String value) {
+    try {
+        serverPort = Integer.parseInt(value);
+    } catch (NumberFormatException e) {
+        throw new RuntimeException("port " + value " is invalid, ", e);
+    }
+  }
+```
     
     **Note:** The original exception is passed to the constructor for `RuntimeException`. If your code must compile under Java 1.3, you must omit the exception that is the cause.
     
 *   As a last resort, if you're confident that ignoring the exception is appropriate then you may ignore it, but you must also comment why with a good reason.
-    
-    /\*\* If value is not a valid number, original port number is used. \*/  
+```
+    /** If value is not a valid number, original port number is used. */  
       
-    void setServerPort(String value) {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        // Method is documented to just ignore invalid user input.        // serverPort will just be unchanged.    }  
+    void setServerPort(String value) {
+        try {
+            serverPort = Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            // Method is documented to just ignore invalid user input.
+            // serverPort will just be unchanged.
+        }  
     }  
-    
+```
 
 ### Don't catch generic exceptions
 
 It can be tempting to be lazy when catching exceptions and do something like this:
+```
 
-  try {      someComplicatedIOFunction();        // may throw IOException      someComplicatedParsingFunction();   // may throw ParsingException      someComplicatedSecurityFunction();  // may throw SecurityException      // phew, made it all the way  } catch (Exception e) {                 // I'll just catch all exceptions      handleError();                      // with one generic handler!  }
+  try {
+      someComplicatedIOFunction();        // may throw IOException
+      someComplicatedParsingFunction();   // may throw ParsingException
+      someComplicatedSecurityFunction();  // may throw SecurityException
+      // phew, made it all the way  }
+  catch (Exception e) {                 // I'll just catch all exceptions
+      handleError();                      // with one generic handler!
+  }
+```
 
 Don't do this. In almost all cases, it's inappropriate to catch generic `Exception` or `Throwable` (preferably not `Throwable` because it includes `Error` exceptions). It's dangerous because it means that exceptions you never expected (including runtime exceptions like `ClassCastException`) get caught in app-level error handling. It obscures the failure- handling properties of your code, meaning if someone adds a new type of exception in the code you're calling, the compiler won't point out that you need to handle the error differently. In most cases you shouldn't be handling different types of exceptions in the same way.
 
@@ -55,10 +104,12 @@ The rare exception to this rule is test code and top-level code where you want t
 Alternatives to catching generic exceptions:
 
 *   Catch each exception separately as part of a multi-catch block, for example:
+```
     
     try {    ...  
     } catch (ClassNotFoundException | NoSuchMethodException e) {    ...  
     }
+```
     
 *   Refactor your code to have more fine-grained error handling, with multiple try blocks. Split up the IO from the parsing, and handle errors separately in each case.
 *   Rethrow the exception. Many times you don't need to catch the exception at this level anyway, just let the method throw it.
