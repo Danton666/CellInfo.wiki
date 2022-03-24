@@ -418,34 +418,13 @@ Android standard practices for the three predefined annotations in Java are:
 
 Treat acronyms and abbreviations as words in naming variables, methods, and classes to make names more readable:
 
-| Syntax      | Description |
-| ----------- | ----------- |
-| Header      | Title       |
-| Paragraph   | Text        |
-
-Good
-
-Bad
-
-XmlHttpRequest
-
-XMLHTTPRequest
-
-getCustomerId
-
-getCustomerID
-
-class Html
-
-class HTML
-
-String url
-
-String URL
-
-long id
-
-long ID
+| Good                                        | Bad                                         |
+| ------------------------------------------- | ------------------------------------------- |
+| XmlHttpRequest                              | XMLHTTPRequest                              |
+| getCustomerId                               | getCustomerID                               |
+| class Html                                  | class HTML                                  |
+| String url                                  | String URL                                  |
+| long id                                     | long ID                                     |
 
 As both the JDK and the Android code bases are inconsistent around acronyms, it's virtually impossible to be consistent with the surrounding code. Therefore, always treat acronyms as words.
 
