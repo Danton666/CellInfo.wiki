@@ -3,30 +3,6 @@
 Java Code Style for Android Developers
 ======================================
 
-*   On this page
-*   [Be consistent](#be-consistent)
-*   [Java language rules](#java-language-rules)
-    *   [Don't ignore exceptions](#dont-ignore-exceptions)
-    *   [Don't catch generic exceptions](#dont-catch-generic-exception)
-    *   [Don't use finalizers](#dont-use-finalizers)
-    *   [Fully qualify imports](#fully-qualify-imports)
-*   [Java library rules](#java-library-rules)
-*   [Java style rules](#java-style-rules)
-    *   [Use Javadoc standard comments](#use-javadoc-standard-comments)
-    *   [Write short methods](#write-short-methods)
-    *   [Define fields in standard places](#define-fields-in-standard-places)
-    *   [Limit variable scope](#limit-variable-scope)
-    *   [Order import statements](#order-import-statements)
-    *   [Use spaces for indentation](#use-spaces-for-indentation)
-    *   [Follow field naming conventions](#follow-field-naming-conventions)
-    *   [Use standard brace style](#use-standard-brace-style)
-    *   [Limit line length](#limit-line-length)
-    *   [Use standard Java annotations](#use-standard-java-annotations)
-    *   [Treat acronyms as words](#treat-acronyms-as-words)
-    *   [Use TODO comments](#use-todo-comments)
-    *   [Log sparingly](#log-sparingly)
-*   [Javatests style rules](#javatests-style-rules)
-
 Java language rules
 -------------------
 
@@ -35,8 +11,10 @@ Android follows standard Java coding conventions with the additional rules descr
 ### Don't ignore exceptions
 
 It can be tempting to write code that ignores an exception, such as:
+```
 
   void setServerPort(String value) {      try {          serverPort \= Integer.parseInt(value);      } catch (NumberFormatException e) { }  }
+```
 
 Don't do this. While you may think your code will never encounter this error condition or that it isn't important to handle it, ignoring this type of exception creates mines in your code for someone else to trigger some day. You must handle every exception in your code in a principled way; the specific handling varies depending on the case.
 
@@ -44,7 +22,12 @@ Don't do this. While you may think your code will never encounter this error con
 
 Acceptable alternatives (in order of preference) are:
 
-*   Throw the exception up to the caller of your method.  void setServerPort(String value) throws NumberFormatException {      serverPort \= Integer.parseInt(value);  }
+*   Throw the exception up to the caller of your method.  
+```
+    void setServerPort(String value) throws NumberFormatException {      
+        serverPort = Integer.parseInt(value);  
+    }
+```
 *   Throw a new exception that's appropriate to your level of abstraction.  void setServerPort(String value) throws ConfigurationException {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        throw new ConfigurationException("Port " + value + " is not valid.");    }  }
 *   Handle the error gracefully and substitute an appropriate value in the `catch {}` block.  /\*\* Set port. If value is not a valid number, 80 is substituted. \*/  void setServerPort(String value) {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        serverPort \= 80;  // default port for server    }  }
 *   Catch the exception and throw a new instance of `RuntimeException`. This is dangerous, so do it only if you are positive that if this error occurs, the appropriate thing to do is crash.  /\*\* Set port. If value is not a valid number, die. \*/  void setServerPort(String value) {    try {        serverPort \= Integer.parseInt(value);    } catch (NumberFormatException e) {        throw new RuntimeException("port " + value " is invalid, ", e);    }  }
